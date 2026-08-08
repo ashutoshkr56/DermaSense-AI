@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { AnimatePresence, motion } from "framer-motion"
-import { ScanSearch, RotateCcw, ShieldCheck } from "lucide-react"
+import { ScanSearch, RotateCcw, ShieldCheck, Loader2 } from "lucide-react"
 
 import PageWrapper from "../components/layout/PageWrapper.jsx"
 import SectionTitle from "../components/ui/SectionTitle.jsx"
@@ -11,7 +11,7 @@ import SecondaryButton from "../components/ui/SecondaryButton.jsx"
 import UploadZone from "../components/detection/UploadZone.jsx"
 import ImagePreview from "../components/detection/ImagePreview.jsx"
 import AnalysisScanner from "../components/detection/AnalysisScanner.jsx"
-import { analyzeSkinImage } from "../lib/api.js"
+import { analyzeSkinImage, saveAnalysisReport } from "../lib/api.js"
 
 // Flow states: "idle" → "preview" → "analyzing"
 export default function Detection() {
@@ -46,14 +46,32 @@ export default function Detection() {
   }
 
   async function handleComplete() {
-    // Fetch the structured report from the (mock) inference API, then hand the
-    // renderable `data` body to the Results page. Swapping in a real FastAPI
-    // backend only touches src/lib/api.js — this stays the same.
+    setPhase("saving")
     try {
       const response = await analyzeSkinImage(file)
       sessionStorage.setItem("dermasense:result", JSON.stringify(response.data))
+
+      // Helper to compute overall severity from risk level
+      const getOverallSeverity = (risk) => {
+        if (risk === "High") return "Severe"
+        if (risk === "Elevated" || risk === "Moderate") return "Moderate"
+        return "Mild"
+      }
+
+      const reportData = {
+        caseId: response.data.prediction.caseId,
+        disease: response.data.prediction.disease,
+        confidence: response.data.prediction.confidence,
+        severity: getOverallSeverity(response.data.risk.level),
+        riskLevel: response.data.risk.level,
+        aiSummary: response.data.risk.summary,
+        recommendations: response.data.recommendation.actions,
+        rawReport: response.data,
+      }
+
+      await saveAnalysisReport(file, reportData)
     } catch (err) {
-      console.error("ANALYSIS ERROR:", err)
+      console.error("ANALYSIS / SAVE ERROR:", err)
       /* analysis or storage unavailable — Results falls back to mock */
     }
     navigate("/results")
@@ -121,6 +139,25 @@ export default function Detection() {
                   transition={{ duration: 0.35 }}
                 >
                   <AnalysisScanner src={previewUrl} onComplete={handleComplete} />
+                </motion.div>
+              )}
+
+              {phase === "saving" && (
+                <motion.div
+                  key="saving"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.35 }}
+                  className="flex flex-col items-center justify-center py-16 gap-4 text-center"
+                >
+                  <Loader2 className="h-10 w-10 animate-spin text-brand-600" />
+                  <div>
+                    <h4 className="text-lg font-bold text-ink">Securing Your Record</h4>
+                    <p className="text-sm text-ink-muted mt-1">
+                      Automatically saving this analysis report to your health history...
+                    </p>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
