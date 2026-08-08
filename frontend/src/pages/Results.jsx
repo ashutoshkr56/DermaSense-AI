@@ -1,4 +1,4 @@
-import { useMemo } from "react"
+import { useState } from "react"
 import { FileText, Download, RotateCcw, ShieldCheck } from "lucide-react"
 
 import PageWrapper from "../components/layout/PageWrapper.jsx"
@@ -12,22 +12,26 @@ import ClinicalRiskCard from "../components/results/ClinicalRiskCard.jsx"
 import SeverityCard from "../components/results/SeverityCard.jsx"
 import ExplainabilityCard from "../components/results/ExplainabilityCard.jsx"
 import RecommendationCard from "../components/results/RecommendationCard.jsx"
+import PastAnalysisHistoryCard from "../components/results/PastAnalysisHistoryCard.jsx"
 
 export default function Results() {
-  // Prefer a result handed over from Detection; fall back to the mock report.
-  const result = useMemo(() => {
+  // Read initial report from sessionStorage, fallback to mock data
+  const [activeReport, setActiveReport] = useState(() => {
     try {
       const stored = sessionStorage.getItem("dermasense:result")
       if (stored) {
         const parsed = JSON.parse(stored)
-        // Older flow stored a flat shape — only trust the full report schema.
         if (parsed && parsed.prediction && parsed.severity) return parsed
       }
     } catch {
-      /* storage unavailable — use mock */
+      /* storage unavailable */
     }
     return MOCK_RESULT
-  }, [])
+  })
+
+  // Trigger history list reload on action success (if needed)
+  const [refreshTrigger, setRefreshTrigger] = useState(0)
+  const triggerRefresh = () => setRefreshTrigger((prev) => prev + 1)
 
   return (
     <PageWrapper>
@@ -61,24 +65,32 @@ export default function Results() {
         {/* Report body */}
         <div className="mx-auto mt-12 flex max-w-5xl flex-col gap-6">
           <Reveal>
-            <PredictionCard prediction={result.prediction} />
+            <PredictionCard prediction={activeReport.prediction} />
           </Reveal>
 
           <div className="grid gap-6 lg:grid-cols-5">
             <Reveal delay={0.05} className="lg:col-span-2">
-              <ClinicalRiskCard risk={result.risk} />
+              <ClinicalRiskCard risk={activeReport.risk} />
             </Reveal>
             <Reveal delay={0.1} className="lg:col-span-3">
-              <SeverityCard severity={result.severity} />
+              <SeverityCard severity={activeReport.severity} />
             </Reveal>
           </div>
 
           <Reveal delay={0.05}>
-            <ExplainabilityCard explainability={result.explainability} />
+            <ExplainabilityCard explainability={activeReport.explainability} />
           </Reveal>
 
           <Reveal delay={0.05}>
-            <RecommendationCard recommendation={result.recommendation} />
+            <RecommendationCard recommendation={activeReport.recommendation} />
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <PastAnalysisHistoryCard
+              activeReport={activeReport}
+              onSelectReport={setActiveReport}
+              refreshTrigger={refreshTrigger}
+            />
           </Reveal>
 
           <p className="mt-2 flex items-center justify-center gap-2 text-center text-xs text-ink-muted">

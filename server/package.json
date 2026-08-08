@@ -1,0 +1,22 @@
+{
+  "name": "dermasense-records-api",
+  "version": "1.0.0",
+  "description": "Health Records API for DermaSense AI — attachment CRUD with MongoDB Atlas GridFS",
+  "main": "index.js",
+  "type": "commonjs",
+  "scripts": {
+    "dev": "nodemon index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "mongoose": "^8.9.5",
+    "multer": "^2.0.0",
+    "pdfkit": "^0.19.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}
