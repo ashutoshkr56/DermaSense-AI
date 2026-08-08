@@ -1,5 +1,10 @@
 import os
+import sys
 from PIL import Image
+
+# Set stdout encoding to UTF-8 on Windows to avoid UnicodeEncodeError when printing emojis
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 train_dir = "datasets/train_images"
 

@@ -1,0 +1,55 @@
+# Python / Virtual Environments
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+
+# Machine Learning Models / Weights
+*.pth
+*.pt
+*.onnx
+*.h5
+*.pb
+*.tflite
+*.safetensors
+
+# Output / Metrics / Plots
+*.log
+gradcam_output.png
+confusion_matrix.png
+
+# Node / Frontend
+node_modules/
+dist/
+build/
+.npm/
+
+# IDEs / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Project Specific (Optional: Uncomment to ignore dataset contents)
+# datasets/train_images/*
+# datasets/test_images/*

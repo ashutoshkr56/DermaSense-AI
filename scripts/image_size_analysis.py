@@ -28,7 +28,7 @@ for disease in sorted(os.listdir(train_dir)):
             widths.append(width)
             heights.append(height)
 
-        except:
+        except Exception:
             pass
 
 print(f"Total Images: {len(widths)}")

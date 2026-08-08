@@ -1,3 +1,4 @@
+import sys
 import torch
 import torch.nn as nn
 import torch.optim as optim
@@ -5,6 +6,10 @@ from tqdm import tqdm
 
 from models.model import create_model
 from scripts.data_loader import train_loader, test_loader
+
+# Set stdout encoding to UTF-8 on Windows to avoid UnicodeEncodeError when printing emojis
+if sys.platform.startswith("win"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 # Device
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

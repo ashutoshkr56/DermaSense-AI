@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-brand: #2f83f7;
+  --color-teal: #17a294;
+  --color-ink: #0f1729;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f7fafd;
+  --color-border: #e8eef5;
+  --radius-card: 24px;
+}
+
+@layer base {
+  * {
+    @apply border-surface-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold tracking-tight text-ink;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    @apply bg-brand-100 text-brand-800;
+  }
+}
+
+@layer components {
+  /* Typography scale */
+  .text-display {
+    @apply text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl;
+    line-height: 1.05;
+  }
+
+  .text-h1 {
+    @apply text-3xl font-bold tracking-tight sm:text-4xl;
+    line-height: 1.1;
+  }
+
+  .text-h2 {
+    @apply text-2xl font-semibold tracking-tight sm:text-3xl;
+    line-height: 1.15;
+  }
+
+  .text-h3 {
+    @apply text-xl font-semibold tracking-tight sm:text-2xl;
+  }
+
+  .text-lead {
+    @apply text-lg leading-relaxed text-ink-soft sm:text-xl;
+  }
+
+  .text-body {
+    @apply text-base leading-relaxed text-ink-soft;
+  }
+
+  .text-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em] text-brand-600;
+  }
+
+  /* Layout container */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-10;
+  }
+
+  /* Frosted glass surface for the navbar */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    @apply bg-gradient-brand bg-clip-text text-transparent;
+  }
+}

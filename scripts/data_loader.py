@@ -1,5 +1,10 @@
+import os
+import sys
 from torchvision import datasets
 from torch.utils.data import DataLoader
+
+# Add project root to Python path to allow running this script directly
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from scripts.transforms import train_transform, test_transform
 
